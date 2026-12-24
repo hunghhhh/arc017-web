@@ -618,13 +618,6 @@ export function App() {
           </div>
         </div>
       )}
-
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <span>hunghhhh · Dự án game Tiếng Việt</span>
-          <span>Thông tin game tham chiếu từ VNDB ({GAMES[0].vndbId})</span>
-        </div>
-      </footer>
     </>
   );
 }
