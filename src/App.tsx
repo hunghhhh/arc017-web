@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { GAMES, GameInfo } from './data/games';
 
 function getInitialSlug(): string | null {
@@ -12,7 +12,51 @@ export function App() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(getInitialSlug);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  // Catalog state: search, filters, and view mode (grid vs list)
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
+  const [selectedTag, setSelectedTag] = useState<string>('ALL');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+
   const activeGame: GameInfo | undefined = GAMES.find((g) => g.slug === selectedSlug);
+
+  const allStatuses = useMemo(
+    () => Array.from(new Set(GAMES.map((g) => g.status))),
+    []
+  );
+
+  const allTags = useMemo(
+    () => Array.from(new Set(GAMES.flatMap((g) => g.tags))),
+    []
+  );
+
+  const filteredGames = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return GAMES.filter((game) => {
+      if (selectedStatus !== 'ALL' && game.status !== selectedStatus) return false;
+      if (selectedTag !== 'ALL' && !game.tags.includes(selectedTag)) return false;
+      if (!q) return true;
+      const haystack = [
+        game.title,
+        game.subtitle,
+        game.developer,
+        game.vndbId,
+        ...game.tags,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [searchQuery, selectedStatus, selectedTag]);
+
+  const hasActiveFilter =
+    searchQuery.trim() !== '' || selectedStatus !== 'ALL' || selectedTag !== 'ALL';
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedStatus('ALL');
+    setSelectedTag('ALL');
+  };
 
   useEffect(() => {
     const onPopState = () => {
@@ -109,39 +153,233 @@ export function App() {
           </section>
 
           <section className="catalog-section">
-            <div className="container">
-              <div className="section-bar">
-                <h2>Danh sách dự án</h2>
-                <span className="count-pill">{GAMES.length} dự án</span>
-              </div>
+            <div className="container catalog-layout">
+              <aside className="catalog-sidebar" aria-label="Bộ lọc và điều hướng">
+                <div className="sidebar-block">
+                  <h2 className="sidebar-title">Tổng quan</h2>
+                  <div className="sidebar-stats">
+                    <div className="stat-row">
+                      <span>Tổng dự án</span>
+                      <strong>{GAMES.length}</strong>
+                    </div>
+                    <div className="stat-row">
+                      <span>Hoàn thành</span>
+                      <strong>
+                        {GAMES.filter((g) => g.status.includes('100%')).length}
+                      </strong>
+                    </div>
+                  </div>
+                </div>
 
-              <div className={GAMES.length === 1 ? 'game-grid game-grid-single' : 'game-grid'}>
-                {GAMES.map((game) => (
-                  <button
-                    key={game.slug}
-                    type="button"
-                    className="game-card"
-                    onClick={() => openGame(game.slug)}
+                <div className="sidebar-block">
+                  <h2 className="sidebar-title">Trạng thái</h2>
+                  <div className="filter-group">
+                    <button
+                      type="button"
+                      className={`filter-btn ${selectedStatus === 'ALL' ? 'active' : ''}`}
+                      onClick={() => setSelectedStatus('ALL')}
+                    >
+                      <span>Tất cả</span>
+                      <span className="filter-count">{GAMES.length}</span>
+                    </button>
+                    {allStatuses.map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        className={`filter-btn ${selectedStatus === st ? 'active' : ''}`}
+                        onClick={() => setSelectedStatus(st)}
+                      >
+                        <span>{st}</span>
+                        <span className="filter-count">
+                          {GAMES.filter((g) => g.status === st).length}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="sidebar-block">
+                  <h2 className="sidebar-title">Thể loại</h2>
+                  <div className="filter-tags">
+                    <button
+                      type="button"
+                      className={`filter-chip ${selectedTag === 'ALL' ? 'active' : ''}`}
+                      onClick={() => setSelectedTag('ALL')}
+                    >
+                      Tất cả
+                    </button>
+                    {allTags.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        className={`filter-chip ${selectedTag === tag ? 'active' : ''}`}
+                        onClick={() => setSelectedTag(tag)}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="sidebar-block">
+                  <h2 className="sidebar-title">Truy cập nhanh</h2>
+                  <div className="quick-links">
+                    {GAMES.map((g) => (
+                      <button
+                        key={g.slug}
+                        type="button"
+                        className="quick-link-btn"
+                        onClick={() => openGame(g.slug)}
+                      >
+                        <span>{g.title}</span>
+                        <span>→</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </aside>
+
+              <div className="catalog-main">
+                <div className="catalog-toolbar">
+                  <div className="search-wrap">
+                    <svg
+                      className="search-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      aria-hidden="true"
+                    >
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input
+                      type="search"
+                      className="search-input"
+                      placeholder="Tìm kiếm tên game, nhà phát triển, tag..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      aria-label="Tìm kiếm dự án"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        className="search-clear"
+                        onClick={() => setSearchQuery('')}
+                        aria-label="Xóa từ khóa"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="view-switch" role="group" aria-label="Chế độ hiển thị">
+                    <button
+                      type="button"
+                      className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                      onClick={() => setViewMode('grid')}
+                      aria-pressed={viewMode === 'grid'}
+                    >
+                      Lưới
+                    </button>
+                    <button
+                      type="button"
+                      className={`view-btn ${viewMode === 'list' ? 'active' : ''}`}
+                      onClick={() => setViewMode('list')}
+                      aria-pressed={viewMode === 'list'}
+                    >
+                      Danh sách
+                    </button>
+                  </div>
+                </div>
+
+                <div className="section-bar">
+                  <h2>Danh sách dự án</h2>
+                  <div className="section-bar-right">
+                    {hasActiveFilter && (
+                      <button type="button" className="reset-btn" onClick={resetFilters}>
+                        Xóa bộ lọc
+                      </button>
+                    )}
+                    <span className="count-pill">
+                      {filteredGames.length} / {GAMES.length} dự án
+                    </span>
+                  </div>
+                </div>
+
+                {filteredGames.length === 0 ? (
+                  <div className="empty-state">
+                    <p>Không tìm thấy dự án nào khớp với bộ lọc hiện tại.</p>
+                    <button type="button" className="btn-outline" onClick={resetFilters}>
+                      Đặt lại bộ lọc
+                    </button>
+                  </div>
+                ) : viewMode === 'list' ? (
+                  <div className="game-list">
+                    {filteredGames.map((game) => (
+                      <button
+                        key={game.slug}
+                        type="button"
+                        className="game-list-row"
+                        onClick={() => openGame(game.slug)}
+                      >
+                        <img
+                          className="list-thumb"
+                          src={game.coverImage}
+                          alt={game.title}
+                          loading="lazy"
+                        />
+                        <div className="list-info">
+                          <div className="game-card-meta">
+                            <span>{game.developer}</span>
+                            <span>•</span>
+                            <span>{game.releaseDate}</span>
+                            <span>•</span>
+                            <span className="list-status">{game.status}</span>
+                          </div>
+                          <h3 className="list-title">{game.title}</h3>
+                          <p className="list-sub">{game.subtitle}</p>
+                        </div>
+                        <span className="list-action">Chi tiết →</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div
+                    className={
+                      filteredGames.length === 1 ? 'game-grid game-grid-single' : 'game-grid'
+                    }
                   >
-                    <div className="game-card-media">
-                      <img src={game.coverImage} alt={game.title} loading="lazy" />
-                      <span className="game-card-badge">{game.status}</span>
-                    </div>
-                    <div className="game-card-body">
-                      <div className="game-card-meta">
-                        <span>{game.developer}</span>
-                        <span>•</span>
-                        <span>VNDB {game.vndbId}</span>
-                      </div>
-                      <h3 className="game-card-title">{game.title}</h3>
-                      <p className="game-card-sub">{game.subtitle}</p>
-                      <div className="game-card-footer">
-                        <span>{game.releaseDate}</span>
-                        <span>Xem chi tiết →</span>
-                      </div>
-                    </div>
-                  </button>
-                ))}
+                    {filteredGames.map((game) => (
+                      <button
+                        key={game.slug}
+                        type="button"
+                        className="game-card"
+                        onClick={() => openGame(game.slug)}
+                      >
+                        <div className="game-card-media">
+                          <img src={game.coverImage} alt={game.title} loading="lazy" />
+                          <span className="game-card-badge">{game.status}</span>
+                        </div>
+                        <div className="game-card-body">
+                          <div className="game-card-meta">
+                            <span>{game.developer}</span>
+                            <span>•</span>
+                            <span>VNDB {game.vndbId}</span>
+                          </div>
+                          <h3 className="game-card-title">{game.title}</h3>
+                          <p className="game-card-sub">{game.subtitle}</p>
+                          <div className="game-card-footer">
+                            <span>{game.releaseDate}</span>
+                            <span>Xem chi tiết →</span>
+                          </div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </section>
