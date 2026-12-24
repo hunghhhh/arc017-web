@@ -67,8 +67,8 @@ export function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <button type="button" className="brand brand-btn" onClick={goHome}>
-            <span className="brand-badge">A</span>
-            <span>ARC017</span>
+            <span className="brand-badge">H</span>
+            <span>hunghhhh</span>
           </button>
           <nav className="nav-links" aria-label="Điều hướng chính">
             <button type="button" onClick={goHome}>
@@ -103,8 +103,8 @@ export function App() {
         <main>
           <section className="home-hero">
             <div className="container">
-              <p className="home-kicker">ARC017 · DỰ ÁN GAME TIẾNG VIỆT</p>
-              <h1>Kho Lưu Trữ Bản Việt Hóa Arc017</h1>
+              <p className="home-kicker">HUNGHHHH · DỰ ÁN GAME TIẾNG VIỆT</p>
+              <h1>Kho Lưu Trữ Bản Việt Hóa hunghhhh</h1>
             </div>
           </section>
 
@@ -154,7 +154,7 @@ export function App() {
                 <button type="button" className="back-btn" onClick={goHome}>
                   ← Tất cả dự án
                 </button>
-                <p className="detail-kicker">ARC017 · DỰ ÁN GAME TIẾNG VIỆT</p>
+                <p className="detail-kicker">HUNGHHHH · DỰ ÁN GAME TIẾNG VIỆT</p>
                 <h1>{activeGame.title}</h1>
                 <p className="detail-subtitle">{activeGame.subtitle}</p>
                 <div className="hero-actions">
@@ -376,7 +376,7 @@ export function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>Arc017 · Dự án game Tiếng Việt</span>
+          <span>hunghhhh · Dự án game Tiếng Việt</span>
           <span>Thông tin game tham chiếu từ VNDB ({GAMES[0].vndbId})</span>
         </div>
       </footer>
