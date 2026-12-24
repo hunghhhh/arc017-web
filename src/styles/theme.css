@@ -1096,3 +1096,22 @@ a {
     height: 320px;
   }
 }
+
+.site-quote-footer {
+  margin-top: 2.5rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(18, 22, 16, 0.72);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.site-quote {
+  margin: 0 auto;
+  max-width: 720px;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}

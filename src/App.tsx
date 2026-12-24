@@ -590,6 +590,14 @@ export function App() {
         </main>
       )}
 
+      <footer className="site-quote-footer">
+        <div className="container">
+          <p className="site-quote">
+            “Even if everything has to come to an end, the small, ordinary moments we cherished are what make eternity real.”
+          </p>
+        </div>
+      </footer>
+
       {activeGame && lightboxIndex !== null && (
         <div
           className="lightbox"
