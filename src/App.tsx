@@ -1,22 +1,25 @@
 import { useEffect, useState } from 'react';
 import { GAMES, GameInfo } from './data/games';
 
+function getInitialSlug(): string | null {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('game');
+  if (q && GAMES.some((g) => g.slug === q)) return q;
+  return null;
+}
+
 export function App() {
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(() => {
-    const hash = window.location.hash.replace('#', '');
-    return GAMES.some((g) => g.slug === hash) ? hash : null;
-  });
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(getInitialSlug);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const activeGame: GameInfo | undefined = GAMES.find((g) => g.slug === selectedSlug);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      setSelectedSlug(GAMES.some((g) => g.slug === hash) ? hash : null);
+    const onPopState = () => {
+      setSelectedSlug(getInitialSlug());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
@@ -37,44 +40,55 @@ export function App() {
   }, [lightboxIndex, activeGame]);
 
   const openGame = (slug: string) => {
-    window.location.hash = slug;
+    const url = new URL(window.location.href);
+    url.searchParams.set('game', slug);
+    url.hash = '';
+    window.history.pushState({}, '', url);
     setSelectedSlug(slug);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goHome = () => {
-    window.location.hash = '';
+    const url = new URL(window.location.href);
+    url.searchParams.delete('game');
+    url.hash = '';
+    window.history.pushState({}, '', url);
     setSelectedSlug(null);
     setLightboxIndex(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <>
       <header className="topbar">
         <div className="container topbar-inner">
-          <a
-            href="#top"
-            className="brand"
-            onClick={(e) => {
-              e.preventDefault();
-              goHome();
-            }}
-          >
+          <button type="button" className="brand brand-btn" onClick={goHome}>
             <span className="brand-badge">A</span>
             <span>ARC017</span>
-          </a>
+          </button>
           <nav className="nav-links" aria-label="Điều hướng chính">
             <button type="button" onClick={goHome}>
               Trang chủ
             </button>
             {activeGame ? (
               <>
-                <a href="#intro">Giới thiệu</a>
-                <a href="#screenshots">Hình ảnh</a>
-                <a href="#downloads" className="nav-cta">
+                <button type="button" onClick={() => scrollToSection('intro')}>
+                  Giới thiệu
+                </button>
+                <button type="button" onClick={() => scrollToSection('screenshots')}>
+                  Hình ảnh
+                </button>
+                <button
+                  type="button"
+                  className="nav-cta"
+                  onClick={() => scrollToSection('downloads')}
+                >
                   Tải xuống
-                </a>
+                </button>
               </>
             ) : (
               <button type="button" className="nav-cta" onClick={() => openGame(GAMES[0].slug)}>
@@ -91,10 +105,6 @@ export function App() {
             <div className="container">
               <p className="home-kicker">ARC017 · DỰ ÁN GAME TIẾNG VIỆT</p>
               <h1>Kho Lưu Trữ Bản Việt Hóa Arc017</h1>
-              <p className="lead">
-                Nơi tổng hợp thông tin, ảnh chụp màn hình và liên kết tải xuống cho các dự án
-                Việt hóa Visual Novel &amp; RPG được dịch trực tiếp từ nguyên tác tiếng Nhật.
-              </p>
             </div>
           </section>
 
@@ -148,12 +158,20 @@ export function App() {
                 <h1>{activeGame.title}</h1>
                 <p className="detail-subtitle">{activeGame.subtitle}</p>
                 <div className="hero-actions">
-                  <a className="btn-gold" href="#downloads">
+                  <button
+                    type="button"
+                    className="btn-gold"
+                    onClick={() => scrollToSection('downloads')}
+                  >
                     Tải xuống ↓
-                  </a>
-                  <a className="btn-outline" href="#intro">
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-outline"
+                    onClick={() => scrollToSection('intro')}
+                  >
                     Giới thiệu dự án
-                  </a>
+                  </button>
                 </div>
               </div>
               <figure className="hero-cover">
@@ -172,14 +190,14 @@ export function App() {
                     <p key={idx}>{para}</p>
                   ))}
 
-                  <h3>Nội dung bao gồm trong bản Việt hóa</h3>
+                  <h3>Nội dung bao gồm</h3>
                   <ul className="includes-list">
                     {activeGame.includes.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
 
-                  <h3>Thẻ thể loại (VNDB)</h3>
+                  <h3>Thẻ thể loại</h3>
                   <div className="tag-list">
                     {activeGame.tags.map((tag) => (
                       <span key={tag} className="tag-chip">
@@ -286,6 +304,11 @@ export function App() {
                   )}
                 </div>
               ))}
+
+              <div className="install-box">
+                <h3>Hướng dẫn cài đặt</h3>
+                <p>{activeGame.installGuide}</p>
+              </div>
             </div>
           </section>
 
