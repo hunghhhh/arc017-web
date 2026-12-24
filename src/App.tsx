@@ -126,7 +126,7 @@ export function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <button type="button" className="brand brand-btn" onClick={goHome}>
-            <span className="brand-badge">K</span>
+            <img className="brand-logo" src="./img/logo.png" alt="KyoBackside" />
             <span>KyoBackside</span>
           </button>
           <nav className="nav-links" aria-label="Điều hướng chính">

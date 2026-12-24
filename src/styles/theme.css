@@ -94,17 +94,15 @@ a {
   cursor: pointer;
 }
 
-.brand-badge {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: linear-gradient(135deg, var(--meadow-leaf), var(--meadow-amber));
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 8px;
   border: 1.5px solid var(--meadow-sun-bright);
-  border-radius: 6px;
-  color: #fff;
-  font-size: 1rem;
   box-shadow: 0 0 14px rgba(234, 179, 8, 0.28);
+  display: block;
 }
 
 .nav-links {
