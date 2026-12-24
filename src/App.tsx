@@ -115,7 +115,7 @@ export function App() {
                 <span className="count-pill">{GAMES.length} dự án</span>
               </div>
 
-              <div className="game-grid">
+              <div className={GAMES.length === 1 ? 'game-grid game-grid-single' : 'game-grid'}>
                 {GAMES.map((game) => (
                   <button
                     key={game.slug}
@@ -287,27 +287,34 @@ export function App() {
           <section id="downloads" className="download-band">
             <div className="container">
               <h2 className="section-heading">Tải xuống</h2>
-              {activeGame.downloadLinks.map((dl) => (
-                <div key={dl.label} className="download-box">
-                  <div>
-                    <h3>{dl.label}</h3>
-                    <p>{dl.note}</p>
+              <div className="download-panel">
+                {activeGame.downloadLinks.map((dl) => (
+                  <div key={dl.label} className="download-box">
+                    <div>
+                      <h3>{dl.label}</h3>
+                      <p>{dl.note}</p>
+                    </div>
+                    {dl.url ? (
+                      <a
+                        className="btn-gold"
+                        href={dl.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Tải về ngay ↓
+                      </a>
+                    ) : (
+                      <button type="button" className="btn-pending" disabled>
+                        Sắp cập nhật link tải
+                      </button>
+                    )}
                   </div>
-                  {dl.url ? (
-                    <a className="btn-gold" href={dl.url} target="_blank" rel="noopener noreferrer">
-                      Tải về ngay ↓
-                    </a>
-                  ) : (
-                    <button type="button" className="btn-pending" disabled>
-                      Sắp cập nhật link tải
-                    </button>
-                  )}
-                </div>
-              ))}
+                ))}
 
-              <div className="install-box">
-                <h3>Hướng dẫn cài đặt</h3>
-                <p>{activeGame.installGuide}</p>
+                <div className="install-box">
+                  <h3>Hướng dẫn cài đặt</h3>
+                  <p>{activeGame.installGuide}</p>
+                </div>
               </div>
             </div>
           </section>
