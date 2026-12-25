@@ -555,6 +555,16 @@ a {
   letter-spacing: 0.04em;
 }
 
+.game-card-badge-wip {
+  background: rgba(180, 83, 9, 0.94);
+  border-color: var(--meadow-sun-bright);
+  color: #fef3c7;
+}
+
+.list-status-wip {
+  color: #fbbf24;
+}
+
 .game-card-body {
   padding: 1.2rem 1.25rem 1.35rem;
   display: flex;
@@ -722,6 +732,21 @@ a {
   display: block;
 }
 
+.hero-cover-portrait {
+  max-height: none;
+  max-width: 390px;
+  width: 100%;
+  justify-self: center;
+}
+
+.hero-cover-portrait img {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  object-position: center;
+}
+
 /* Light Paper Content Area */
 .paper-band {
   background: var(--bg-light);
@@ -861,6 +886,16 @@ a {
   border-radius: 4px;
   background: rgba(101, 163, 13, 0.14);
   color: #3f6212;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.status-wip {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(217, 119, 6, 0.15);
+  color: #b45309;
   font-weight: 700;
   font-size: 0.82rem;
 }
@@ -1094,6 +1129,12 @@ a {
   .hero-cover img {
     max-height: 320px;
     height: 320px;
+  }
+
+  .hero-cover-portrait,
+  .hero-cover-portrait img {
+    max-height: 460px;
+    height: auto;
   }
 }
 

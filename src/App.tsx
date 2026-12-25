@@ -45,9 +45,10 @@ export function App() {
       if (!q) return true;
       const haystack = [
         game.title,
+        game.originalTitle,
         game.subtitle,
         game.developer,
-        game.vndbId,
+        game.sourceLabel,
         ...game.tags,
       ]
         .join(' ')
@@ -150,7 +151,7 @@ export function App() {
                 </button>
               </>
             ) : (
-              <button type="button" className="nav-cta" onClick={() => openGame(GAMES[0].slug)}>
+              <button type="button" className="nav-cta" onClick={() => scrollToSection('catalog')}>
                 Xem dự án
               </button>
             )}
@@ -167,7 +168,7 @@ export function App() {
             </div>
           </section>
 
-          <section className="catalog-section">
+          <section id="catalog" className="catalog-section">
             <div className="container">
               {/* Search bar + Sort + View mode */}
               <div className="catalog-controls-panel">
@@ -355,7 +356,9 @@ export function App() {
                           <span>•</span>
                           <span>{game.releaseDate}</span>
                           <span>•</span>
-                          <span className="list-status">{game.status}</span>
+                          <span className={game.isWip ? 'list-status list-status-wip' : 'list-status'}>
+                            {game.status}
+                          </span>
                         </div>
                         <h3 className="list-title">{game.title}</h3>
                         <p className="list-sub">{game.subtitle}</p>
@@ -379,13 +382,17 @@ export function App() {
                     >
                       <div className="game-card-media">
                         <img src={game.coverImage} alt={game.title} loading="lazy" />
-                        <span className="game-card-badge">{game.status}</span>
+                        <span
+                          className={`game-card-badge ${game.isWip ? 'game-card-badge-wip' : ''}`}
+                        >
+                          {game.status}
+                        </span>
                       </div>
                       <div className="game-card-body">
                         <div className="game-card-meta">
                           <span>{game.developer}</span>
                           <span>•</span>
-                          <span>VNDB {game.vndbId}</span>
+                          <span>{game.sourceLabel}</span>
                         </div>
                         <h3 className="game-card-title">{game.title}</h3>
                         <p className="game-card-sub">{game.subtitle}</p>
@@ -429,8 +436,13 @@ export function App() {
                   </button>
                 </div>
               </div>
-              <figure className="hero-cover">
-                <img src={activeGame.coverImage} alt={`Ảnh bìa ${activeGame.title}`} />
+              <figure
+                className={`hero-cover ${activeGame.detailCoverPortrait ? 'hero-cover-portrait' : ''}`}
+              >
+                <img
+                  src={activeGame.detailCoverImage ?? activeGame.coverImage}
+                  alt={`Ảnh bìa ${activeGame.title}`}
+                />
               </figure>
             </div>
           </section>
@@ -468,7 +480,7 @@ export function App() {
                     <tbody>
                       <tr>
                         <th>Tựa gốc</th>
-                        <td>Fate/Empire of Dirt</td>
+                        <td>{activeGame.originalTitle}</td>
                       </tr>
                       <tr>
                         <th>Nhà phát triển</th>
@@ -497,7 +509,9 @@ export function App() {
                       <tr>
                         <th>Tiến độ</th>
                         <td>
-                          <span className="status-ok">{activeGame.status}</span>
+                          <span className={activeGame.isWip ? 'status-wip' : 'status-ok'}>
+                            {activeGame.status}
+                          </span>
                         </td>
                       </tr>
                       <tr>
@@ -505,11 +519,11 @@ export function App() {
                         <td>
                           <a
                             className="vndb-link"
-                            href={activeGame.vndbUrl}
+                            href={activeGame.sourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            VNDB {activeGame.vndbId} ↗
+                            {activeGame.sourceLabel} ↗
                           </a>
                         </td>
                       </tr>
