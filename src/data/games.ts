@@ -31,7 +31,7 @@ export const GAMES: GameInfo[] = [
     originalTitle: '亰都ザナドゥ -桜花幻舞-',
     sourceLabel: 'Steam 4449410',
     sourceUrl: 'https://store.steampowered.com/app/4449410/',
-    title: 'Kyoto Xanadu Ảnh Vũ Anh Đào',
+    title: 'KYOTO XANADU -Ảo Vũ Anh Đào-',
     subtitle: 'KYOTO XANADU -the Blooming Phantom- · Dự án Việt hóa trực tiếp từ bản Nhật',
     developer: 'Nihon Falcom',
     releaseDate: '15/01/2026',
