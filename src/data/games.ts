@@ -45,13 +45,13 @@ export const GAMES: GameInfo[] = [
     detailCoverImage: './img/kyoto-xanadu/detail-poster.jpg',
     detailCoverPortrait: true,
     summary: [
-      '«Đời thường dị biệt bắt đầu từ cố đô.» Lấy bối cảnh nước Nhật hiện đại nơi Cố Đô (Kyoto) trở thành thủ đô, tác phẩm mở ra câu chuyện hoàn toàn mới xoay quanh những thiếu niên thiếu nữ thức tỉnh thành «Người Đủ Tư Cách» (Eligible) và bước vào dị giới mang tên Xanadu.',
-      'Thiếu niên Kamiya Rei sau một biến cố đã thức tỉnh sức mạnh chiến đấu chống lại «Quái Dị». Chuyển vào Học viện Hirasaka — nơi giao thoa giữa khu phố cổ kính truyền thống và đô thị hiện đại — Rei dấn thân vào cuộc chinh phục mê cung Xanadu trải dài dưới lòng đất cùng các đồng đội.',
+      '«Đời thường dị biệt bắt đầu từ cố đô.» Lấy bối cảnh nước Nhật hiện đại nơi Cố Đô (Kyoto) trở thành thủ đô, tác phẩm mở ra câu chuyện hoàn toàn mới xoay quanh những thiếu niên thiếu nữ thức tỉnh thành «Chấp Hành Giả» và bước vào Dị Giới mang tên Xanadu.',
+      'Thiếu niên Kamiya Rei sau một biến cố đã thức tỉnh sức mạnh chiến đấu chống lại «Quái Dị». Chuyển vào Học viện Hirasaka — nơi giao thoa giữa khu phố cổ kính truyền thống và đô thị hiện đại — Rei dấn thân vào cuộc chinh phục Đại Mê Cung Hirasaka và Dị Giới Xanadu trải dài dưới lòng đất cùng các đồng đội.',
       'Dự án Việt hóa đang được thực hiện trực tiếp từ nguyên tác tiếng Nhật (Steam v1.04), bao gồm bộ font tùy biến riêng, bảng dữ liệu UI/vật phẩm, phụ đề video và toàn bộ cốt truyện.',
     ],
     includes: [
-      'Hệ thống chiến đấu kép 2D × 3D: Khám phá đại mê cung đi cảnh ngang 2D kết hợp đấu trường hành động 3D tốc độ cao (Soul Device, Guardian Card, Just Guard, phản đòn Nhất Thiểm)',
-      'Phần đời sống học đường tại Học viện Hirasaka: xếp Thẻ Hành Động trước giờ học, gắn kết đồng đội và dạo bước khắp Kyoto sau giờ tan trường',
+      'Hệ thống chiến đấu kép 2D × 3D: Khám phá Đại Mê Cung Hirasaka đi cảnh ngang 2D kết hợp đấu trường hành động 3D tốc độ cao (Soul Device, Guardian Card, Just Guard, phản đòn Nhất Thiểm)',
+      'Phần đời sống học đường tại Học viện Hirasaka: xếp Action Card trước giờ học, gắn kết đồng đội (Connect) và dạo bước khắp Kyoto sau giờ tan trường',
       'Bộ font Việt hóa tùy biến (font_0 / font_1), giao diện UI thuần chữ, phụ đề video opening và dữ liệu hội thoại dịch trực tiếp từ bản Nhật',
     ],
     tags: ['Action', 'RPG', 'Action RPG', 'Urban Fantasy', 'School Life', '2D / 3D'],
