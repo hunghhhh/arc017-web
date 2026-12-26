@@ -146,7 +146,7 @@ export const GAMES: GameInfo[] = [
     platform: 'Windows',
     originalLanguage: 'Tiếng Nhật',
     viVersion: 'Complete (Main + Made in Heaven + Stella Splendens v1.01)',
-    status: 'Hoàn thành 100%',
+    status: 'Hoàn thành',
     coverImage: './img/feod/cover.jpg',
     summary: [
       'Thành Phố Kim Tự Tháp đang tiến dần tới bờ vực diệt vong, và để ngăn chặn thảm họa ấy, cần phải có sức mạnh của bảy Servant.',
