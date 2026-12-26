@@ -51,7 +51,6 @@ export const GAMES: GameInfo[] = [
     includes: [
       'Hệ thống chiến đấu kép 2D × 3D: Khám phá Đại Mê Cung Hirasaka đi cảnh ngang 2D kết hợp đấu trường hành động 3D tốc độ cao (Soul Device, Guardian Card, Just Guard, phản đòn Nhất Thiểm)',
       'Phần đời sống học đường tại Học viện Hirasaka: xếp Action Card trước giờ học, gắn kết đồng đội (Connect) và dạo bước khắp Kyoto sau giờ tan trường',
-      'Bộ font Việt hóa tùy biến (font_0 / font_1), giao diện UI thuần chữ, phụ đề video opening và toàn bộ hội thoại cốt truyện',
     ],
     tags: ['Action', 'RPG', 'Action RPG', 'Urban Fantasy', 'School Life', '2D / 3D'],
     screenshots: [
@@ -64,7 +63,7 @@ export const GAMES: GameInfo[] = [
     downloadLinks: [
       {
         label: 'Bản Full Việt hóa (PC - Windows / Steam v1.04)',
-        note: 'Google Drive — Bản nén .rar (11.17 GB) đã tích hợp sẵn Việt hóa đầy đủ.',
+        note: 'Google Drive — Bản nén .rar (11.17 GB).',
         url: 'https://drive.google.com/file/d/1QQYzy3Vy8_hd6c9hbWYpz1G-tmWYeOu_/view?usp=sharing',
       },
     ],
