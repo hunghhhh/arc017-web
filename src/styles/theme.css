@@ -988,6 +988,10 @@ a {
   font-size: 0.92rem;
 }
 
+.download-box + .download-box {
+  border-top: 1px solid var(--border-subtle);
+}
+
 .btn-pending {
   padding: 0.72rem 1.35rem;
   border-radius: 7px;

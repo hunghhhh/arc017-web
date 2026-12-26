@@ -127,8 +127,14 @@ export const GAMES: GameInfo[] = [
         note: 'Google Drive — Bản Complete đã tích hợp sẵn Việt hóa đầy đủ.',
         url: 'https://drive.google.com/file/d/1gWnYwAuIfuVHK-hijSccol2weu8Xf8Ug/view?usp=drive_link',
       },
+      {
+        label: 'Bản Cập Nhật Dịch Thuật (Update Patch)',
+        note: 'Google Drive — Chép đè vào thư mục game gốc FEOD nếu bạn đã tải bản trước đó.',
+        url: 'https://drive.google.com/file/d/15FRMEZ3jq9QLRgko-ipS7RzIZv62EGRD/view?usp=sharing',
+      },
     ],
-    installGuide: 'Giải nén file .zip và mở file Game.exe để chơi.',
+    installGuide:
+      'Giải nén file .zip và mở file Game.exe để chơi. Nếu tải gói Update bản dịch, giải nén và chép đè (Overwrite) toàn bộ các file bên trong vào thư mục game gốc FEOD.',
     guideSteps: [
       {
         title: 'Cách tải và giải nén game',
