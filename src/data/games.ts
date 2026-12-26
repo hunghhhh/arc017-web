@@ -38,9 +38,9 @@ export const GAMES: GameInfo[] = [
     duration: 'Đang cập nhật',
     platform: 'Windows',
     originalLanguage: 'Tiếng Nhật',
-    viVersion: 'Steam v1.04 (Đang thực hiện)',
-    status: 'Đang thực hiện',
-    isWip: true,
+    viVersion: 'Steam v1.04',
+    status: 'Hoàn thành',
+    isWip: false,
     coverImage: './img/kyoto-xanadu/home-cover.jpg',
     detailCoverImage: './img/kyoto-xanadu/detail-poster.jpg',
     detailCoverPortrait: true,
@@ -63,14 +63,19 @@ export const GAMES: GameInfo[] = [
     ],
     downloadLinks: [
       {
-        label: 'Bản Việt hóa (PC - Windows / Steam v1.04)',
-        note: 'Dự án đang thực hiện — liên kết tải xuống sẽ được cập nhật khi hoàn thiện.',
-        url: null,
+        label: 'Bản Full Việt hóa (PC - Windows / Steam v1.04)',
+        note: 'Google Drive — Bản nén .rar (11.17 GB) đã tích hợp sẵn Việt hóa đầy đủ.',
+        url: 'https://drive.google.com/file/d/1QQYzy3Vy8_hd6c9hbWYpz1G-tmWYeOu_/view?usp=sharing',
       },
     ],
     installGuide:
-      'Dự án hiện đang trong quá trình thực hiện. Gói tải và hướng dẫn cài đặt chi tiết sẽ được cập nhật sau khi hoàn tất dịch thuật và kiểm thử.',
+      'Giải nén file .rar bằng WinRAR hoặc 7-Zip rồi mở file thực thi của game để chơi.',
     guideSteps: [
+      {
+        title: 'Cách tải và giải nén game',
+        content:
+          'Tải file Kyoto.Xanadu.the.Blooming.Phantom.v1.04.rar từ Google Drive ở mục Tải xuống phía trên, giải nén bằng WinRAR hoặc 7-Zip rồi mở file thực thi trong thư mục game để chơi.',
+      },
       {
         title: 'Cấu hình tối thiểu tham khảo (theo Steam)',
         content:
