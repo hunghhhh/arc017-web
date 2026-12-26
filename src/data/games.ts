@@ -27,6 +27,57 @@ export interface GameInfo {
 
 export const GAMES: GameInfo[] = [
   {
+    slug: 're-lief-gui-den-nguoi-toi-yeu',
+    originalTitle: 'Re:LieF ～親愛なるあなたへ～',
+    sourceLabel: 'VNDB v19587',
+    sourceUrl: 'https://vndb.org/v19587',
+    title: 'Re: LieF ~Gửi đến người tôi yêu~',
+    subtitle: "Re:LieF ~Shin'ainaru Anata e~",
+    developer: 'RASK',
+    releaseDate: '28/10/2016',
+    duration: 'Trung bình (~25 giờ)',
+    platform: 'Windows',
+    originalLanguage: 'Tiếng Nhật',
+    viVersion: 'Đang thực hiện',
+    status: 'Đang thực hiện',
+    isWip: true,
+    coverImage: './img/re-lief/cover.jpg',
+    detailCoverImage: './img/re-lief/cover.jpg',
+    detailCoverPortrait: true,
+    summary: [
+      'Hòn đảo biệt lập giữa Thái Bình Dương — đảo Mikumo — không có internet, không sóng điện thoại, cũng chẳng có cửa hàng tiện lợi hay nhà hàng gia đình. Nơi đây hầu như không có mấy hoạt động giải trí.',
+      'Chính tại nơi này, Tsukasa bắt đầu cuộc sống học đường mới — một khởi đầu mới đan xen giữa hy vọng và bất an, ở chung phòng cùng một người bạn lần đầu gặp mặt. Mối quan hệ giữa cậu và những con người mang trong mình những mục tiêu riêng sẽ đi về đâu, và ngày «tốt nghiệp» của họ sẽ mang dáng hình như thế nào?',
+    ],
+    includes: [
+      'Visual Novel kết hợp yếu tố Bí ẩn (Mystery), Lãng mạn (Romance) và Khoa học viễn tưởng (Sci-Fi)',
+      'Cốt truyện phân nhánh đa kết thúc (Multiple Endings) cùng tuyến One True End',
+    ],
+    tags: ['ADV', 'Mystery', 'Romance', 'Science Fiction', 'Multiple Endings', '18+'],
+    screenshots: [
+      { src: './img/re-lief/ss01.jpg', caption: 'Ảnh từ VNDB #1' },
+      { src: './img/re-lief/ss02.jpg', caption: 'Ảnh từ VNDB #2' },
+      { src: './img/re-lief/ss03.jpg', caption: 'Ảnh từ VNDB #3' },
+      { src: './img/re-lief/ss04.jpg', caption: 'Ảnh từ VNDB #4' },
+      { src: './img/re-lief/ss05.jpg', caption: 'Ảnh từ VNDB #5' },
+    ],
+    downloadLinks: [
+      {
+        label: 'Bản Việt hóa (PC - Windows)',
+        note: 'Dự án đang thực hiện — liên kết tải xuống sẽ được cập nhật khi hoàn thiện.',
+        url: null,
+      },
+    ],
+    installGuide:
+      'Dự án hiện đang trong quá trình thực hiện. Gói tải và hướng dẫn cài đặt sẽ được cập nhật sau khi hoàn tất.',
+    guideSteps: [
+      {
+        title: 'Thông tin chung',
+        content:
+          'Tác phẩm do RASK phát triển và phát hành gốc trên nền tảng Windows (v19587 trên VNDB).',
+      },
+    ],
+  },
+  {
     slug: 'kyoto-xanadu-anh-vu-anh-dao',
     originalTitle: '亰都ザナドゥ -桜花幻舞-',
     sourceLabel: 'Steam 4449410',
